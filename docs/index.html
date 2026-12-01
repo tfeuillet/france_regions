@@ -22,24 +22,26 @@
   html, body { height: 100%; margin: 0; }
   body { font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif; color: var(--encre);
          background: var(--fond); display: flex; flex-direction: column; font-size: 15px; line-height: 1.45; }
-  header { padding: 12px 20px 0; border-bottom: 1px solid var(--trait); background: #fff; }
-  #titre { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  header { padding: 10px 20px 0; border-bottom: 1px solid var(--trait); background: #fff; }
+  #titre { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
   h1 { font-family: Georgia, "Times New Roman", serif; font-size: 24px; margin: 0; font-weight: 600; flex: 1; }
-  #contribuer { position: relative; font-size: 14px; }
-  #contribuer > button { font: inherit; background: none; border: 1px solid var(--accent); color: var(--accent);
-                         border-radius: 4px; padding: 3px 10px; cursor: pointer; }
-  #contribuer div { position: absolute; right: 0; top: 32px; z-index: 1000; background: #fff; border: 1px solid var(--trait);
-                    box-shadow: 0 2px 10px #0002; padding: 10px 14px; width: 300px; }
-  #contribuer div a { display: block; margin: 4px 0; }
-  #barre { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 24px; }
-  nav { display: flex; flex-wrap: wrap; gap: 2px; flex: 1; }
-  nav button { font: inherit; border: 1px solid transparent; border-bottom: none; background: none; padding: 7px 12px;
-               cursor: pointer; color: var(--gris); border-radius: 6px 6px 0 0; }
-  nav button:hover { color: var(--encre); }
-  nav button.actif { background: var(--fond); border-color: var(--trait); color: var(--encre); font-weight: 600;
-                     margin-bottom: -1px; }
-  nav button.aide { margin-left: auto; color: var(--accent); }
-  #curseur { display: flex; align-items: center; gap: 8px; padding-bottom: 7px; font-weight: 600; }
+  h1 a { color: inherit; text-decoration: none; }
+  h1 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  #titre button { font: inherit; font-size: 14px; height: 32px; padding: 0 12px; border: 1px solid var(--accent); color: var(--accent);
+                  background: #fff; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; }
+  #titre button:hover { background: #f9ece7; }
+  #titre button.actif { background: var(--accent); color: #fff; }
+  #titre .export { font-size: 13px; color: var(--gris); }
+  #titre .export button { height: 26px; padding: 0 8px; font-size: 13px; }
+  #titre #b-partager { padding: 0 8px; }
+  #barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-bottom: 10px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  nav button { font: inherit; font-size: 14px; padding: 5px 12px; border: 1px solid #e4e2df; border-radius: 8px;
+               background: #efeeec; color: #444; cursor: pointer; }
+  nav button:hover { border-color: var(--accent); color: var(--accent); background: #f7f6f5; }
+  nav button.actif { background: #f9ece7; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  nav button:focus-visible, #titre button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #curseur { display: flex; align-items: center; gap: 8px; font-weight: 600; }
   #curseur input { width: 170px; }
   #curseur output { font-size: 20px; font-family: Georgia, serif; min-width: 1.4em; text-align: right; }
   #curseur.inactif { color: var(--gris); font-weight: 400; }
@@ -47,14 +49,31 @@
   main { flex: 1; display: flex; min-height: 0; }
   #zone-carte { flex: 1; position: relative; min-width: 0; }
   #carte { position: absolute; inset: 0; background: #e8e6df; }
-  #options .export { margin-top: 4px; padding-top: 4px; border-top: 1px solid #ddd8cc; }
-  #options .export button { font: inherit; font-size: 12px; padding: 1px 8px; margin-left: 4px; cursor: pointer;
-                            border: 1px solid var(--accent); color: var(--accent); background: #fff; border-radius: 3px; }
-  #options { position: absolute; top: 10px; right: 10px; z-index: 500; background: #fffd; padding: 4px 8px;
-             border: 1px solid var(--trait); border-radius: 4px; font-size: 13px; display: grid; }
-  #cartouche { position: absolute; left: 10px; bottom: 26px; z-index: 500; background: #fffe; padding: 6px 10px; max-width: 340px;
-               border: 1px solid var(--gris); font-size: 12px; line-height: 1.35; pointer-events: none; }
-  #cartouche b { font-size: 13px; }
+  /* Bouton « Affichage » sous le zoom : un clic déplie les options de la carte */
+  .affichage a { display: flex !important; align-items: center; justify-content: center; color: #444; }
+  .affichage.ouvert a { color: var(--accent); }
+  #options { display: none; background: #fff; padding: 6px 10px 8px; font-size: 13px; line-height: 1.5; width: 270px; }
+  .affichage.ouvert #options { display: grid; gap: 2px; }
+  #options b { font-size: 12px; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+  #options label { display: flex; gap: 6px; align-items: flex-start; cursor: pointer; }
+  #options input { accent-color: var(--accent); margin: 3px 0 0; }
+  .retour-france a { font-size: 18px; line-height: 30px; font-weight: 600; }
+  #cartouche { position: absolute; left: 12px; bottom: 24px; z-index: 500; background: rgba(255,255,255,.93); padding: 6px 9px;
+               font-size: 11px; line-height: 1.35; border-radius: 4px; max-width: 320px; }
+  #cartouche b { font-size: 12px; }
+  #message { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 3300; max-width: min(460px, calc(100vw - 24px));
+             background: #333; color: #fff; padding: 9px 14px; border-radius: 6px; font-size: 13.5px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  #message input { width: 100%; margin-top: 6px; font: inherit; font-size: 12.5px; padding: 4px 6px; border: 0; border-radius: 3px; }
+  #contact { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 2500; display: flex; align-items: center; justify-content: center; }
+  #contact[hidden] { display: none; }
+  #contact .boite { position: relative; background: #fff; border-radius: 6px; padding: 16px 18px; width: min(460px, 92vw); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  #contact h2 { margin: 0 0 6px; }
+  #contact textarea, #contact input[type=email] { width: 100%; font: inherit; font-size: 14px; padding: 7px; margin: 6px 0; border: 1px solid #ccc; border-radius: 4px; }
+  #contact label { display: flex; gap: 6px; align-items: center; }
+  #contact .actions { text-align: right; margin-top: 8px; }
+  #contact .actions button { font: inherit; padding: 6px 16px; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 4px; cursor: pointer; }
+  #contact .actions button:disabled { opacity: .5; cursor: default; }
+  #contact .fermer { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 20px; cursor: pointer; color: #666; }
   aside { width: 400px; overflow-y: auto; padding: 16px 18px; background: #fff; border-left: 1px solid var(--trait); }
   h2 { font-family: Georgia, serif; font-size: 19px; margin: 0 0 2px; }
   h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--gris); margin: 18px 0 6px; }
@@ -99,24 +118,20 @@
   @media (max-width: 800px) {
     html, body { height: auto; }
     body { display: block; }
-    header { padding: 8px 12px 0; }
-    #titre { gap: 8px; margin-bottom: 6px; align-items: center; }
-    h1 { font-size: 19px; }
-    #contribuer { font-size: 13px; }
-    #contribuer > button { padding: 2px 8px; }
-    #contribuer div { width: min(300px, 90vw); }
-    #barre { display: block; }
+    header { padding: 6px 10px 0; }
+    #titre { gap: 6px 8px; margin-bottom: 8px; }
+    h1 { font-size: 19px; flex-basis: 100%; }
+    #titre .export { display: none; }
+    #titre button { height: 28px; padding: 0 8px; font-size: 13px; }
+    #b-methode .long { display: none; }
+    #barre { display: block; padding-bottom: 0; }
     nav { gap: 4px; }
-    nav button { font-size: 13.5px; padding: 4px 10px; border: 1px solid var(--trait); border-radius: 14px; }
-    nav button.actif { background: var(--accent); border-color: var(--accent); color: #fff; margin-bottom: 0; }
-    nav button.aide { margin-left: 0; border-color: var(--accent); }
+    nav button { font-size: 13px; padding: 4px 9px; }
     #curseur { padding: 8px 0; }
     #curseur input { flex: 1; width: auto; }
     main { display: block; }
     #carte { position: relative; inset: auto; height: min(62vh, 110vw); height: min(62svh, 110vw); }
-    #options { position: static; border: none; border-bottom: 1px solid var(--trait); border-radius: 0;
-               background: #fff; padding: 8px 12px; font-size: 14px; gap: 4px; }
-    #options .export button { font-size: 14px; padding: 3px 12px; }
+    #options { width: min(270px, 70vw); }
     #cartouche { display: none; }
     aside { width: 100%; border-left: none; overflow: visible; padding: 12px; }
     .poids { grid-template-columns: 1fr 110px 1.4em; }
@@ -133,11 +148,11 @@
 <body>
 <header>
   <div id="titre">
-    <h1>Redessiner les régions françaises</h1>
-    <div id="contribuer">
-      <button type="button" onclick="this.nextElementSibling.hidden ^= true">Proposer une amélioration</button>
-      <div hidden></div>
-    </div>
+    <h1><a href="./" title="Revenir à la carte de départ">Redessiner les régions françaises</a></h1>
+    <span class="export">Exporter la carte : <button type="button" onclick="exporter('png')">PNG</button> <button type="button" onclick="exporter('pdf')">PDF</button></span>
+    <button type="button" id="b-partager" onclick="partager()" title="Partager cette carte (lien avec l'onglet et les réglages choisis)" aria-label="Partager cette carte"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+    <button type="button" id="b-methode" onclick="basculerMethode()">Méthode<span class="long">&nbsp;et sources</span></button>
+    <button type="button" onclick="ouvrirContact()">Proposer une amélioration</button>
   </div>
   <div id="barre">
     <nav id="onglets"></nav>
@@ -151,23 +166,39 @@
     <div id="carte"></div>
     <div id="cartouche"></div>
     <div id="options">
-      <label><input type="checkbox" id="maille"> Afficher les intercommunalités</label>
+      <b>Affichage</b>
+      <label><input type="checkbox" id="maille"> Limites des intercommunalités</label>
       <label><input type="checkbox" id="europe" checked> Régions européennes (NUTS 1)</label>
       <label><input type="checkbox" id="ecarts"> Estomper les territoires qui restent dans leur région actuelle</label>
-      <div class="export">Télécharger la carte
-        <button type="button" onclick="exporter('png')">PNG</button>
-        <button type="button" onclick="exporter('pdf')">PDF</button></div>
     </div>
   </div>
   <aside id="panneau"></aside>
   <section id="explications"><div id="texte"></div></section>
 </main>
+<div id="message" role="status" aria-live="polite" hidden></div>
+<div id="contact" hidden onclick="if (event.target === this) fermerContact()">
+  <div class="boite">
+    <button class="fermer" title="Fermer" onclick="fermerContact()">×</button>
+    <h2>Proposer une amélioration</h2>
+    <p class="petit">Une erreur, un critère à ajouter, une idée ? Toutes les remarques sont lues.</p>
+    <textarea id="c-texte" rows="6" placeholder="Votre remarque ou votre proposition"></textarea>
+    <input id="c-mail" type="email" placeholder="Votre adresse, si vous souhaitez une réponse (facultatif)">
+    <input id="c-piege" type="text" tabindex="-1" autocomplete="off" style="display:none">
+    <label class="petit"><input id="c-lien" type="checkbox" checked> Joindre le lien de la carte affichée, avec ses réglages</label>
+    <div class="actions"><button id="c-envoyer" onclick="envoyerContact()">Envoyer</button></div>
+    <p id="c-etat" class="petit"></p>
+  </div>
+</div>
 
 <script>
 // ---- Paramètres à adapter -----------------------------------------------------------
 const AUTEUR = '<a href="https://tfeuillet.github.io/" target="_blank" rel="noopener">Thierry Feuillet</a>, Université de Caen Normandie, <a href="https://umr-idees.fr/" target="_blank" rel="noopener">UMR CNRS IDEES</a>';
 const CONTACT = "thierry.feuillet@unicaen.fr";
 const DEPOT = "https://github.com/tfeuillet/france_regions";      // adresse du dépôt GitHub, pour les propositions
+const SITE = "https://tfeuillet.github.io/france_regions/";       // adresse simple, écrite au pied des exports
+// Formulaire de contact : le même service Formspree que la carte des injustices, qui transmet chaque message
+// par courriel. Laissée vide, le bouton ouvre la messagerie du visiteur.
+const FORMULAIRE = "https://formspree.io/f/xnpdyavp";
 // Fond de carte. Les serveurs d'OpenStreetMap ne sont pas prévus pour un fort trafic. Avant une large diffusion,
 // demander une clé gratuite à un fournisseur de tuiles (CARTO, MapTiler…) et changer cette adresse.
 const FOND = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -190,6 +221,7 @@ const K_MIN_EAU = 10;     // en dessous, l'onglet des fleuves réunirait plusieu
 const FRANCE = [[41.3, -5.2], [51.1, 9.6]];
 const JSPDF = "https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js";     // chargé seulement pour un export PDF
 const POIDS_MAX = 10, NIVEAU_DEFAUT = 2;
+const dateFr = d => /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split("-").reverse().join("/") : d;
 const nb = (x, d = 0) => x.toLocaleString("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: d });
 const pct = x => nb(100 * x) + " %";
 const millions = x => nb(x / 1e6, 1) + " M";
@@ -261,7 +293,6 @@ Promise.all(["donnees.json", "epci.geojson", "aretes.geojson", "nuts1.geojson"].
 function ecrireAdresse() {
   const p = CRITERES.map(c => poids[c.id] || 0).join(",");
   history.replaceState(null, "", "#o=" + courant + "&k=" + K + (courant === "actuelles" || courant === "aide" ? "" : "&p=" + p + "&r=" + niveau + "&idf=" + (poids.idf ? 1 : 0)));
-  majContribution();
 }
 function lireAdresse() {
   const a = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
@@ -274,16 +305,67 @@ function lireAdresse() {
   return { id, idf: a.idf === undefined ? undefined : +a.idf, poids: ok ? Object.fromEntries(CRITERES.map((c, i) => [c.id, p[i]])) : null };
 }
 
-// Propositions d'amélioration : un ticket sur GitHub ou un courriel, avec le lien de la carte affichée
-function majContribution() {
-  const lien = location.href, sujet = "Redessiner les régions : proposition";
-  const corps = "Bonjour,\n\nJe propose l'amélioration suivante :\n\n\n\nCarte concernée : " + lien;
-  const github = DEPOT.includes("VOTRE-COMPTE") ? "" :
-    `<a href="${DEPOT}/issues/new?title=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}" target="_blank" rel="noopener">Ouvrir une proposition sur GitHub</a>`;
-  document.querySelector("#contribuer div").innerHTML = `
-    <p class="petit" style="margin:0 0 6px">Une erreur, une idée, une donnée à ajouter ? Le lien de la carte affichée sera joint au message.</p>
-    ${github}
-    <a href="mailto:${CONTACT}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}">Écrire un courriel à l'auteur</a>`;
+// ---------- Proposer une amélioration ----------
+function ouvrirContact() {
+  document.getElementById("contact").hidden = false;
+  document.getElementById("c-etat").innerHTML = "";
+  document.getElementById("c-envoyer").disabled = false;
+  document.getElementById("c-texte").focus();
+}
+function fermerContact() { document.getElementById("contact").hidden = true; }
+document.addEventListener("keydown", e => { if (e.key === "Escape") fermerContact(); });
+async function envoyerContact() {
+  const texte = document.getElementById("c-texte").value.trim(), mail = document.getElementById("c-mail").value.trim();
+  const etat = document.getElementById("c-etat"), bouton = document.getElementById("c-envoyer"), sujet = "Redessiner les régions françaises";
+  if (!texte) { etat.textContent = "Le message est vide."; return; }
+  const lienCarte = document.getElementById("c-lien").checked ? location.href : "";
+  // sans service d'envoi, ou en cas d'échec : la messagerie du visiteur, avec le message déjà rédigé
+  const parCourriel = () => {
+    etat.innerHTML = `Si votre messagerie ne s'ouvre pas, écrivez à <b>${CONTACT}</b>.`;
+    location.href = `mailto:${CONTACT}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(texte + (lienCarte ? "\n\nCarte : " + lienCarte : ""))}`;
+  };
+  if (!FORMULAIRE) return parCourriel();
+  if (document.getElementById("c-piege").value) return;   // robot
+  bouton.disabled = true; etat.textContent = "Envoi…";
+  try {
+    const r = await fetch(FORMULAIRE, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ message: texte, email: mail || undefined, carte: lienCarte || undefined, _subject: sujet }) });
+    if (!r.ok) throw new Error(r.status);
+    etat.textContent = "Merci, votre message est bien parti.";
+    document.getElementById("c-texte").value = "";
+    setTimeout(fermerContact, 1800);
+  } catch (e) { bouton.disabled = false; parCourriel(); }
+}
+
+// ---------- Partager ----------
+// L'adresse de la page enregistre déjà la carte (onglet, nombre de régions, poids). Sur téléphone, on ouvre
+// le menu de partage du système ; ailleurs, on copie le lien. Si la copie est refusée, le lien s'affiche, sélectionné.
+let minuterieMessage = null;
+function montrerMessage(html, duree = 4500) {
+  const m = document.getElementById("message");
+  m.innerHTML = html; m.hidden = false;
+  clearTimeout(minuterieMessage);
+  if (duree) minuterieMessage = setTimeout(() => { m.hidden = true; }, duree);
+  return m;
+}
+function partager() {
+  ecrireAdresse();
+  const url = location.href;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) { navigator.share({ title: document.title, url }).catch(() => {}); return; }
+  const echec = () => {
+    const m = montrerMessage(`Copiez ce lien, il rouvre la carte telle que vous la voyez :<input readonly value="${url.replace(/"/g, "&quot;")}">`, 12000);
+    const champ = m.querySelector("input"); champ.focus(); champ.select();
+  };
+  if (navigator.clipboard && window.isSecureContext)
+    navigator.clipboard.writeText(url).then(() => montrerMessage("Lien copié. Il rouvre la carte telle que vous la voyez, avec le même onglet et les mêmes réglages."), echec);
+  else echec();
+}
+
+// « Méthode et sources » : un second clic ramène à l'onglet d'où l'on venait
+let avantMethode = "multi";
+function basculerMethode() {
+  if (courant === "aide") afficher(avantMethode);
+  else { avantMethode = courant || "multi"; expliquer(); }
 }
 
 // Découpage (un numéro de région par intercommunalité) pour un jeu de poids et le nombre de régions courant
@@ -304,6 +386,19 @@ function demarrer() {
     INDICATEURS.splice(INDICATEURS.findIndex(i => i[0].startsWith("Écart d'évolution")), 1);
   }
   carte = L.map("carte", { zoomSnap: 0.25, preferCanvas: true }).fitBounds(FRANCE);
+  // sous le zoom : revenir à la France entière, puis les options d'affichage, repliées derrière un bouton
+  const commande = (classe, titre, contenu, action) => new (L.Control.extend({ options: { position: "topleft" }, onAdd() {
+    const div = L.DomUtil.create("div", "leaflet-bar " + classe), a = L.DomUtil.create("a", "", div);
+    a.href = "#"; a.title = titre; a.setAttribute("aria-label", titre); a.setAttribute("role", "button"); a.innerHTML = contenu;
+    L.DomEvent.disableClickPropagation(div); L.DomEvent.disableScrollPropagation(div);
+    L.DomEvent.on(a, "click", e => { L.DomEvent.preventDefault(e); action(div); });
+    return div;
+  } }))().addTo(carte);
+  commande("retour-france", "Revenir à la France entière", "⌂", () => carte.flyToBounds(FRANCE, { duration: 0.6 }));
+  const affichage = commande("affichage", "Options d'affichage", '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5" opacity=".55"/></svg>',
+    div => div.classList.toggle("ouvert")).getContainer();
+  affichage.appendChild(document.getElementById("options"));
+  carte.on("click", () => affichage.classList.remove("ouvert"));
   L.tileLayer(FOND, { maxZoom: 12, attribution: CREDITS.replace(PRODUCTEURS, producteurs()) }).addTo(carte);
   // régions européennes NUTS 1 (hors France), sous les régions françaises
   carte.createPane("europe").style.zIndex = 350;
@@ -330,7 +425,6 @@ function demarrer() {
 
   const nav = document.getElementById("onglets");
   SCENARIOS.forEach(s => nav.appendChild(bouton(s.titre, () => afficher(s.id), s.id)));
-  nav.appendChild(bouton("Méthode et sources", expliquer, "aide")).classList.add("aide");
   const depart = lireAdresse();
   k.value = K;
   if (depart.id === "aide") { poids = { ...SCENARIOS[1].poids }; expliquer(); }
@@ -351,6 +445,7 @@ function activer(id) {
   courant = id;
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("actif", b.dataset.id === id));
   const aide = id === "aide";
+  document.getElementById("b-methode").classList.toggle("actif", aide);
   document.getElementById("zone-carte").style.display = aide ? "none" : "";
   document.getElementById("panneau").style.display = aide ? "none" : "";
   document.getElementById("explications").style.display = aide ? "block" : "none";
@@ -447,12 +542,10 @@ function dessiner() {
   couches.etiquettes = L.layerGroup(vue.regions.map(r => L.marker([D.lat[r.chef], D.lon[r.chef]], { interactive: false,
     icon: L.divIcon({ className: "", html: `<div class="etiquette">${r.ville}</div>`, iconSize: [0, 0] }) }))).addTo(carte);
 
-  // cartouche, pour qu'une capture d'écran reste compréhensible hors de la page
-  const actifs = CRITERES.filter(c => poids[c.id] > 0).map(c => c.nom.toLowerCase() + " " + poids[c.id]);
-  document.getElementById("cartouche").innerHTML = `<b>${sc.titre}, ${vue.ind.n} régions</b><br>
-    ${fige ? "Découpage en vigueur depuis 2016" : (actifs.length ? "Poids sur 10 : " + actifs.join(", ") : "Aucun critère, chaque territoire rejoint le pôle le plus proche") +
-      "<br>Proximité du pôle " + PROXIMITES[niveau] + (poids.idf ? ", Île-de-France à huit départements" : "")}<br>
-    Données du ${D.date}<br>${AUTEUR}<br>${location.host + location.pathname}`;
+  // cartouche, pour qu'une capture d'écran reste compréhensible hors de la page (le détail des poids est dans l'export)
+  const reglagesModifies = !fige && (CRITERES.some(c => (poids[c.id] || 0) !== (sc.poids[c.id] || 0)) || niveau !== NIVEAU_DEFAUT || !poids.idf !== !sc.poids.idf);
+  document.getElementById("cartouche").innerHTML = `<b>${sc.titre}, ${vue.ind.n} régions</b>${reglagesModifies ? " (réglages modifiés)" : ""}<br>
+    Données du ${dateFr(D.date)}<br>${AUTEUR}`;
   ecrireAdresse();
 
   const ref = decrire(D, D.reg_actuelle).ind, eu = nuts1.features.map(f => f.properties);
@@ -480,7 +573,7 @@ function dessiner() {
     <p class="petit">Un poids de 0 revient à ignorer le critère. Touchez le nom d'un critère pour lire sa définition.
       ${modifie ? `<a href="#" onclick="afficher('${courant}'); return false">Revenir au réglage proposé</a>` : ""}</p>
     <p>Par rapport aux régions actuelles, <b>${pct(deplaces / total)}</b> de la population changerait de région.
-      <span class="petit">Chaque région de la carte est rapprochée de la région actuelle dont elle reprend le plus d'habitants. L'option « Estomper les territoires qui restent dans leur région actuelle », sur la carte, montre où ont lieu ces changements.</span></p>`}
+      <span class="petit">Chaque région de la carte est rapprochée de la région actuelle dont elle reprend le plus d'habitants. L'option « Estomper les territoires qui restent dans leur région actuelle », dans le bouton d'affichage sous le zoom, montre où ont lieu ces changements.</span></p>`}
     <h3>Ce que produit ce découpage</h3>
     <table><tr><th></th><th class="n">${vue.ind.n} régions</th><th class="n">Régions actuelles</th></tr>
       ${INDICATEURS.map(i => `<tr title="${sansBalises(i[2])}"><td>${i[0]}</td><td class="n"><b>${i[1](vue.ind)}</b></td><td class="n">${i[1](ref)}</td></tr>`).join("")}
@@ -542,7 +635,7 @@ function carteSVG() {
   vue.regions.forEach((r, k) => { const x = X + Math.floor(k / parCol) * larg, yy = y + (k % parCol) * 22;
     droite += `<rect x="${x}" y="${yy - 12}" width="13" height="13" fill="${PALETTE[r.couleur]}"/>
       <text x="${x + 20}" y="${yy}" class="l">${xml(r.ville)}</text><text x="${x + larg - 14}" y="${yy}" class="l" text-anchor="end">${xml(millions(r.pop))}</text>`; });
-  const auteur = sansBalises(AUTEUR), adresse = location.href;
+  const auteur = sansBalises(AUTEUR), adresse = SITE;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(D.date) ? D.date.split("-").reverse().join("/") : D.date;
   const pied = [`Données du ${date}. Sources : ${producteurs()} ; contours Etalab d'après l'IGN, © EuroGeographics.`, auteur, adresse];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
@@ -765,7 +858,7 @@ function expliquer() {
       <tr><th></th>${fixes.map(s => `<th class="n">${s.titre}</th>`).join("")}</tr>
       ${fixes.map((a, i) => `<tr><td><b>${a.titre}</b></td>${fixes.map((b, j) => { const v = randAjuste(g[i], g[j]); return `<td class="n" style="${vert(v)}">${nb(v, 2)}</td>`; }).join("")}</tr>`).join("")}
     </table></div>
-    <p>Les cartes partagent souvent les mêmes pôles, ce qui les rapproche. Baisser la proximité du pôle, dans les réglages avancés, laisse les critères s'exprimer davantage. Sur la carte, l'option « Estomper les territoires qui restent dans leur région actuelle » fait ressortir ceux qu'un réglage déplace.</p>
+    <p>Les cartes partagent souvent les mêmes pôles, ce qui les rapproche. Baisser la proximité du pôle, dans les réglages avancés, laisse les critères s'exprimer davantage. Sur la carte, l'option « Estomper les territoires qui restent dans leur région actuelle », dans le bouton d'affichage sous le zoom, fait ressortir ceux qu'un réglage déplace.</p>
 
     <h2>Robustesse</h2>
     <p>Une <a href="robustesse.html">page de tests</a> recalcule l'ensemble des découpages. Elle recherche les cartes aberrantes pour chaque onglet et chaque nombre de régions, puis mesure de combien les cartes changent quand on déplace un poids d'un cran ou quand on modifie les paramètres fixés présentés plus haut.</p>
@@ -789,7 +882,7 @@ function expliquer() {
     <h2>Auteur, citation et contributions</h2>
     <p>${AUTEUR}.</p>
     <p>Pour citer cet outil : Feuillet T. (${D.date.slice(0, 4)}). <i>Redessiner les régions françaises</i>. Université de Caen Normandie, UMR CNRS IDEES. ${location.origin + location.pathname}, données du ${D.date}.</p>
-    <p>Les remarques, corrections et idées sont les bienvenues. Le bouton « Proposer une amélioration », en haut de la page, permet d'<a href="mailto:${CONTACT}">écrire à l'auteur</a>${DEPOT.includes("VOTRE-COMPTE") ? "" : ` ou d'ouvrir une proposition sur le <a href="${DEPOT}/issues" target="_blank" rel="noopener">dépôt GitHub</a>`}, avec le lien de la carte affichée.</p>
+    <p>Les remarques, corrections et idées sont les bienvenues. Le bouton « Proposer une amélioration », en haut de la page, permet d'écrire à l'auteur en joignant le lien de la carte affichée. On peut aussi lui <a href="mailto:${CONTACT}">écrire directement</a> ou ouvrir une proposition sur le <a href="${DEPOT}/issues" target="_blank" rel="noopener">dépôt GitHub</a>.</p>
 
     <h2>Limites</h2>
     <ul>

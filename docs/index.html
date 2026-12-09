@@ -17,6 +17,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="moteur.js"></script>
 <style>
+  .voisin { margin: 22px 0 4px; padding-top: 10px; border-top: 1px solid var(--trait); font-size: 12.5px; color: var(--gris); }
+  .voisin a { color: var(--accent); }
   :root { --encre: #23201b; --gris: #6f6a60; --trait: #ddd8cc; --fond: #f7f5ef; --accent: #8a3b12; }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
@@ -586,7 +588,8 @@ function dessiner() {
     <h3>Les ${vue.regions.length} régions</h3>
     <table><tr><th>Pôle</th><th class="n">Population</th><th class="n">PIB</th><th class="n">PIB/hab.</th></tr>
       ${vue.regions.map(r => `<tr><td><span class="pastille" style="background:${PALETTE[r.couleur]}"></span>${r.ville}</td><td class="n">${millions(r.pop)}</td><td class="n">${milliards(r.pib)}</td><td class="n">${nb(r.pibHab / 1000)} k€</td></tr>`).join("")}
-    </table>`;
+    </table>
+    <p class="voisin">Du même auteur : <a href="https://tfeuillet.github.io/france_injustices/" target="_blank" rel="noopener">Les injustices territoriales en France</a></p>`;
 }
 
 // ---- Export de la carte affichée, en PNG ou en PDF -----------------------------------------
@@ -878,6 +881,9 @@ function expliquer() {
       <tr><td>Fond de carte</td><td>© contributeurs ${lien("https://www.openstreetmap.org/copyright", "OpenStreetMap")}</td></tr>
       <tr><td>Valeurs manquantes</td><td>${D.sources.controle || "non renseigné"}</td></tr>
     </table>
+
+    <h2>Un outil voisin</h2>
+    <p>Construit sur la même architecture et les mêmes intercommunalités, <a href="https://tfeuillet.github.io/france_injustices/" target="_blank" rel="noopener">Les injustices territoriales en France</a> croise une vingtaine d'indicateurs publics pour repérer les territoires qui cumulent les désavantages, et ceux où défavorisation sociale et exposition environnementale se superposent.</p>
 
     <h2>Auteur, citation et contributions</h2>
     <p>${AUTEUR}.</p>

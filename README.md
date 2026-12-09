@@ -39,6 +39,10 @@ Le PIB des régions est une estimation, obtenue en répartissant le PIB de chaqu
 
 Un petit changement de poids peut déplacer une frontière disputée entre deux villes. La page de tests mesure l'ampleur de ces variations.
 
+## Un outil voisin
+
+Construit sur la même architecture et les mêmes intercommunalités, [Les injustices territoriales en France](https://tfeuillet.github.io/france_injustices/) ([dépôt](https://github.com/tfeuillet/france_injustices)) repère les territoires qui cumulent les désavantages, et ceux où défavorisation sociale et exposition environnementale se superposent.
+
 ## Contribuer
 
 Les remarques, corrections et idées sont les bienvenues, par courriel ou en ouvrant une proposition (*issue*) sur GitHub. Le bouton « Proposer une amélioration » de la carte prépare le message avec le lien de la carte affichée.
